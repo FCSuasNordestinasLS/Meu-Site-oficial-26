@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voando Outra Vez — Ações 2026 &amp; 2027</title>
+  <style>
+:root {
+  --bg: #FFFDF7;
+  --surface: #FFFFFF;
+  --surface-soft: #FEF3C7;
+  --sun: #F59E0B;
+  --sun-bright: #FBBF24;
+  --sun-dark: #B45309;
+  --ink: #291D0E;
+  --muted: #6B573A;
+  --border: #FDE68A;
+  --shadow: 0 12px 30px rgba(180, 83, 9, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header.site-header {
+  background: rgba(255, 253, 247, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sun-bright), var(--sun));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+nav.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav.main-nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 0.2s ease;
+}
+
+nav.main-nav a:hover,
+nav.main-nav a.active {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+nav.main-nav a.active {
+  background: var(--sun);
+  color: #FFFFFF;
+}
+
+main {
+  flex: 1;
+  padding: 36px 0 64px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 60%, #FFFFFF 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 36px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 32px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--sun-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.18;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+h1 span.highlight {
+  color: var(--sun-dark);
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 68ch;
+  margin-bottom: 22px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--sun-bright), var(--sun));
+  color: #291D0E;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-tag {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--sun-dark);
+}
+
+.card h2, .card h3 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder {
+  text-align: center;
+  padding: 16px;
+  color: var(--sun-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.upload-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--sun);
+  color: #FFFFFF;
+  border-color: var(--sun);
+}
+
+form.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #E5CFA0;
+  background: #FFFDF9;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--sun-bright);
+  border-color: var(--sun);
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.message-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.05);
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.like-btn {
+  background: var(--surface-soft);
+  color: var(--sun-dark);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.toast {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+}
+
+.sunflower-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+
+.falling-item {
+  position: absolute;
+  top: -40px;
+  font-size: 1.6rem;
+  animation: fallSun linear forwards;
+}
+
+@keyframes fallSun {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+footer.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 26px 20px;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">🌻</span>
+        <span>Voando Outra Vez</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+          <a href="acoes.html" class="active">Ações 2026 & 2027</a>
+          <a href="galeria.html">Luan & Girassóis</a>
+          <a href="mural.html">Mural & Participar</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div class="pill">📅 Linha do Tempo Solidária</div>
+        <h1>Ações de <span class="highlight">2026</span> e Planejamento de <span class="highlight">2027</span></h1>
+        <p class="lead">
+          Acompanhe o que já aconteceu em 2026, o que está previsto para 2027 e adicione novos registros diretamente nesta página.
+        </p>
+        <div class="filter-bar" role="group" aria-label="Filtrar ações por ano">
+          <button class="filter-btn active" data-filter="todas" type="button">Todas</button>
+          <button class="filter-btn" data-filter="2026" type="button">Ações 2026</button>
+          <button class="filter-btn" data-filter="2027" type="button">Futuras 2027</button>
+        </div>
+      </section>
+
+      <section class="grid-2" id="actionsGrid" style="margin-bottom: 36px;"></section>
+
+      <section class="card">
+        <span class="card-tag">Atualizar registro</span>
+        <h2>Adicionar Nova Ação (2026 ou 2027)</h2>
+        <p>Preencha os campos abaixo para incluir um novo registro de ação passada ou futura.</p>
+        <form class="stack" id="newActionForm">
+          <div class="grid-2">
+            <label>
+              Ano da ação
+              <select id="actionYear" required>
+                <option value="2026">2026 (Ação realizada)</option>
+                <option value="2027" selected>2027 (Ação futura)</option>
+              </select>
+            </label>
+            <label>
+              Título da ação
+              <input type="text" id="actionTitle" placeholder="Ex.: Encontro Solidário de Inverno" required />
+            </label>
+          </div>
+          <label>
+            Descrição e detalhes
+            <textarea id="actionDesc" rows="3" placeholder="Conte o objetivo, local, data ou como as pessoas podem ajudar..." required></textarea>
+          </label>
+          <label>
+            Foto da ação (opcional)
+            <input type="file" id="actionPhoto" accept="image/*" />
+          </label>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit">Salvar ação no registro</button>
+          </div>
+          <div class="toast" id="actionToast">Ação adicionada à lista com sucesso!</div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Voando Outra Vez</strong> — Memórias de 2026, planos para 2027, girassóis e música.</p>
+      <p>Feito com carinho para registrar cada passo da nossa ação solidária.</p>
+    </div>
+  </footer>
+  <div class="sunflower-layer" id="sunflowerLayer" aria-hidden="true"></div>
+  <script>
+
+function triggerSunflowers() {
+  const layer = document.getElementById("sunflowerLayer");
+  if (!layer) return;
+  const symbols = ["🌻", "✨", "💛", "🕊️"];
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement("span");
+    el.className = "falling-item";
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = Math.random() * 96 + "vw";
+    el.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
+    el.style.animationDelay = (Math.random() * 0.45) + "s";
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 4500);
+  }
+}
+
+function readFileAsDataUrl(file, callback) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => callback(reader.result);
+  reader.readAsDataURL(file);
+}
+
+    const STORAGE_ACTIONS_KEY = "voando_outra_vez_acoes_v1";
+    const defaultActions = [
+      {
+        id: "acao-2026-1",
+        year: "2026",
+        status: "Realizada em 2026",
+        title: "Ação Solidária Voando Outra Vez — Edição 2026",
+        description: "Primeira edição registrada no site, reunindo mobilização comunitária, entrega de apoios e muitos girassóis de esperança.",
+        photo: ""
+      },
+      {
+        id: "acao-2027-1",
+        year: "2027",
+        status: "Prevista para 2027",
+        title: "Próximo Voo Solidário — 1º Semestre de 2027",
+        description: "Ampliação da arrecadação, novas parcerias locais e convite aberto para voluntários participarem da organização.",
+        photo: ""
+      },
+      {
+        id: "acao-2027-2",
+        year: "2027",
+        status: "Prevista para 2027",
+        title: "Campanha Girassóis de Luz — 2027",
+        description: "Ação especial de acolhimento e celebração coletiva com foco em multiplicar o alcance do projeto ao longo do ano.",
+        photo: ""
+      }
+    ];
+
+    let currentFilter = "todas";
+
+    function loadActions() {
+      try {
+        const saved = localStorage.getItem(STORAGE_ACTIONS_KEY);
+        return saved ? JSON.parse(saved) : defaultActions;
+      } catch (e) {
+        return defaultActions;
+      }
+    }
+
+    function saveActions(list) {
+      try {
+        localStorage.setItem(STORAGE_ACTIONS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderActions() {
+      const grid = document.getElementById("actionsGrid");
+      const all = loadActions();
+      const filtered = currentFilter === "todas" ? all : all.filter(item => item.year === currentFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="card"><p>Nenhuma ação encontrada para este filtro.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <span class="card-tag">${item.status}</span>
+          <div class="photo-frame">
+            ${item.photo
+              ? `<img src="${item.photo}" alt="${item.title}">'`
+              : `<div class="photo-placeholder">🌻 Sem foto anexada ainda<br><small>Envie uma imagem abaixo</small></div>`
+            }
+          </div>
+          <h2>${item.title}</h2>
+          <p>${item.description}</p>
+          <div class="upload-bar">
+            <label class="btn btn-secondary" style="font-size:0.84rem; padding:7px 12px; cursor:pointer;">
+              📷 Trocar foto
+              <input type="file" accept="image/*" style="display:none;" onchange="updateActionPhoto('${item.id}', this.files[0])" />
+            </label>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updateActionPhoto(id, file) {
+      readFileAsDataUrl(file, (dataUrl) => {
+        const list = loadActions().map(item => item.id === id ? { ...item, photo: dataUrl } : item);
+        saveActions(list);
+        renderActions();
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderActions();
+      });
+    });
+
+    document.getElementById("newActionForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const year = document.getElementById("actionYear").value;
+      const title = document.getElementById("actionTitle").value.trim();
+      const description = document.getElementById("actionDesc").value.trim();
+      const fileInput = document.getElementById("actionPhoto");
+      const file = fileInput.files[0];
+
+      const finishAdd = (photoData) => {
+        const list = loadActions();
+        list.unshift({
+          id: "acao-" + Date.now(),
+          year,
+          status: year === "2026" ? "Realizada em 2026" : "Prevista para 2027",
+          title,
+          description,
+          photo: photoData || ""
+        });
+        saveActions(list);
+        renderActions();
+        e.target.reset();
+        const toast = document.getElementById("actionToast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3500);
+      };
+
+      if (file) {
+        readFileAsDataUrl(file, finishAdd);
+      } else {
+        finishAdd("");
+      }
+    });
+
+    renderActions();
+  </script>
+</body>
+</html>

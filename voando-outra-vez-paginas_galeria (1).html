@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voando Outra Vez — Luan &amp; Girassóis</title>
+  <style>
+:root {
+  --bg: #FFFDF7;
+  --surface: #FFFFFF;
+  --surface-soft: #FEF3C7;
+  --sun: #F59E0B;
+  --sun-bright: #FBBF24;
+  --sun-dark: #B45309;
+  --ink: #291D0E;
+  --muted: #6B573A;
+  --border: #FDE68A;
+  --shadow: 0 12px 30px rgba(180, 83, 9, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header.site-header {
+  background: rgba(255, 253, 247, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sun-bright), var(--sun));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+nav.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav.main-nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 0.2s ease;
+}
+
+nav.main-nav a:hover,
+nav.main-nav a.active {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+nav.main-nav a.active {
+  background: var(--sun);
+  color: #FFFFFF;
+}
+
+main {
+  flex: 1;
+  padding: 36px 0 64px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 60%, #FFFFFF 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 36px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 32px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--sun-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.18;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+h1 span.highlight {
+  color: var(--sun-dark);
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 68ch;
+  margin-bottom: 22px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--sun-bright), var(--sun));
+  color: #291D0E;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-tag {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--sun-dark);
+}
+
+.card h2, .card h3 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder {
+  text-align: center;
+  padding: 16px;
+  color: var(--sun-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.upload-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--sun);
+  color: #FFFFFF;
+  border-color: var(--sun);
+}
+
+form.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #E5CFA0;
+  background: #FFFDF9;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--sun-bright);
+  border-color: var(--sun);
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.message-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.05);
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.like-btn {
+  background: var(--surface-soft);
+  color: var(--sun-dark);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.toast {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+}
+
+.sunflower-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+
+.falling-item {
+  position: absolute;
+  top: -40px;
+  font-size: 1.6rem;
+  animation: fallSun linear forwards;
+}
+
+@keyframes fallSun {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+footer.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 26px 20px;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">🌻</span>
+        <span>Voando Outra Vez</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+          <a href="acoes.html">Ações 2026 & 2027</a>
+          <a href="galeria.html" class="active">Luan & Girassóis</a>
+          <a href="mural.html">Mural & Participar</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div class="pill">🌻 Inspiração &amp; Memória Visual</div>
+        <h1>Fotos do <span class="highlight">Luan</span> &amp; Campo de <span class="highlight">Girassóis</span></h1>
+        <p class="lead">
+          Espaço visual dedicado às fotos do Luan Santana, aos girassóis que simbolizam luz e recomeço, e às lembranças da ação solidária.
+          Clique em <strong>Alterar foto</strong> em qualquer quadro para carregar suas próprias imagens do aparelho.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" onclick="triggerSunflowers()">🌻 Chuva de Girassóis</button>
+          <a class="btn btn-secondary" href="acoes.html">Ir para Ações 2026 &amp; 2027</a>
+        </div>
+      </section>
+
+      <section class="grid-3" id="galleryGrid"></section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Voando Outra Vez</strong> — Memórias de 2026, planos para 2027, girassóis e música.</p>
+      <p>Feito com carinho para registrar cada passo da nossa ação solidária.</p>
+    </div>
+  </footer>
+  <div class="sunflower-layer" id="sunflowerLayer" aria-hidden="true"></div>
+  <script>
+
+function triggerSunflowers() {
+  const layer = document.getElementById("sunflowerLayer");
+  if (!layer) return;
+  const symbols = ["🌻", "✨", "💛", "🕊️"];
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement("span");
+    el.className = "falling-item";
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = Math.random() * 96 + "vw";
+    el.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
+    el.style.animationDelay = (Math.random() * 0.45) + "s";
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 4500);
+  }
+}
+
+function readFileAsDataUrl(file, callback) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => callback(reader.result);
+  reader.readAsDataURL(file);
+}
+
+    const STORAGE_GALLERY_KEY = "voando_outra_vez_galeria_v1";
+    const defaultSlots = [
+      {
+        id: "slot-1",
+        tag: "Luan Santana",
+        title: "Foto Especial do Luan #1",
+        caption: "Selecione aqui sua foto favorita do Luan Santana para fixar neste quadro.",
+        photo: ""
+      },
+      {
+        id: "slot-2",
+        tag: "Girassóis",
+        title: "Girassóis ao Sol",
+        caption: "Símbolo de energia positiva, luz e esperança que acompanha o Voando Outra Vez.",
+        photo: ""
+      },
+      {
+        id: "slot-3",
+        tag: "Luan Santana",
+        title: "Foto Especial do Luan #2",
+        caption: "Outro espaço reservado para foto de show, bastidores ou homenagem musical.",
+        photo: ""
+      },
+      {
+        id: "slot-4",
+        tag: "Ação 2026",
+        title: "Registro da Ação 2026",
+        caption: "Momento marcante da ação solidária realizada em 2026.",
+        photo: ""
+      },
+      {
+        id: "slot-5",
+        tag: "Girassóis",
+        title: "Pétalas & Recomeço",
+        caption: "Cada girassol representa um novo dia e um novo passo solidário.",
+        photo: ""
+      },
+      {
+        id: "slot-6",
+        tag: "Futuro 2027",
+        title: "Inspiração para 2027",
+        caption: "Espaço para ilustrar os planos e encontros solidários de 2027.",
+        photo: ""
+      }
+    ];
+
+    function loadGallery() {
+      try {
+        const saved = localStorage.getItem(STORAGE_GALLERY_KEY);
+        return saved ? JSON.parse(saved) : defaultSlots;
+      } catch (e) {
+        return defaultSlots;
+      }
+    }
+
+    function saveGallery(slots) {
+      try {
+        localStorage.setItem(STORAGE_GALLERY_KEY, JSON.stringify(slots));
+      } catch (e) {}
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      const slots = loadGallery();
+      grid.innerHTML = slots.map(slot => `
+        <article class="card">
+          <span class="card-tag">${slot.tag}</span>
+          <div class="photo-frame">
+            ${slot.photo
+              ? `<img src="${slot.photo}" alt="${slot.title}">'`
+              : `<div class="photo-placeholder">🌻 ${slot.tag}<br><small>Toque em "Alterar foto" para escolher</small></div>`
+            }
+          </div>
+          <h3>${slot.title}</h3>
+          <p>${slot.caption}</p>
+          <div class="upload-bar">
+            <label class="btn btn-primary" style="font-size:0.85rem; padding:8px 13px; cursor:pointer;">
+              📷 Alterar foto
+              <input type="file" accept="image/*" style="display:none;" onchange="changeSlotPhoto('${slot.id}', this.files[0])" />
+            </label>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function changeSlotPhoto(id, file) {
+      readFileAsDataUrl(file, (dataUrl) => {
+        const updated = loadGallery().map(slot => slot.id === id ? { ...slot, photo: dataUrl } : slot);
+        saveGallery(updated);
+        renderGallery();
+      });
+    }
+
+    renderGallery();
+  </script>
+</body>
+</html>
